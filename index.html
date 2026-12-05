@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bhayolina & Juman | Assamese Wedding</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --red:#8b1e32;
+  --deep:#511322;
+  --gold:#c69b50;
+  --cream:#fff4df;
+  --green:#526347;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  background:#ead6b5;
+  color:#4d291e;
+  font-family:'Cormorant Garamond',serif;
+  overflow-x:hidden;
+}
+
+button {font-family:inherit;}
+
+/* GAMUSA BORDER */
+
+.gamusa-border {
+  height:25px;
+  background-color:#fff5e5;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 9px,
+      #a92338 9px 12px,
+      transparent 12px 19px
+    );
+  border-top:3px solid #a92338;
+  border-bottom:3px solid #a92338;
+  position:relative;
+}
+
+.gamusa-border:after {
+  content:"❖  ❀  ❖  ❀  ❖  ❀  ❖";
+  position:absolute;
+  width:100%;
+  text-align:center;
+  top:-3px;
+  color:#a92338;
+  font-size:17px;
+  letter-spacing:7px;
+}
+
+/* FIRST PAGE */
+
+#welcome {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at center,#f9e6bd,#d2a46d 75%,#74452f);
+}
+
+.welcome-frame {
+  position:absolute;
+  inset:14px;
+  border:3px double var(--gold);
+  outline:1px solid #fff0cb;
+  outline-offset:5px;
+  pointer-events:none;
+  z-index:1;
+}
+
+.welcome-center {
+  position:absolute;
+  inset:0;
+  z-index:1300;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  pointer-events:none;
+  transition:opacity .5s;
+}
+
+.welcome-center p {
+  color:#fff4dc;
+  font-size:15px;
+  letter-spacing:4px;
+  margin-bottom:15px;
+}
+
+.welcome-symbol {
+  font-size:48px;
+  color:#fff0c4;
+  margin-bottom:15px;
+}
+
+.open-button {
+  position:relative;
+  z-index:1500;
+  pointer-events:auto;
+  padding:18px 35px;
+  background:#851e31;
+  color:#fff2d5;
+  border:2px solid var(--gold);
+  outline:1px solid #fff0bd;
+  outline-offset:5px;
+  font-size:17px;
+  letter-spacing:3px;
+  cursor:pointer;
+  box-shadow:0 8px 30px #43111b70;
+  transition:transform .3s,background .3s;
+}
+
+.open-button:hover {
+  background:#511322;
+  transform:scale(1.06);
+}
+
+.open-button:active {
+  transform:scale(.96);
+}
+
+.developer {
+  position:absolute;
+  bottom:42px;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#fff0d1;
+  font-size:17px;
+  letter-spacing:2px;
+  z-index:1300;
+  pointer-events:none;
+}
+
+.developer b {
+  color:#ffe2a0;
+}
+
+/* JAAPI DECORATION */
+
+.jaapi {
+  position:absolute;
+  width:115px;
+  height:115px;
+  border-radius:50%;
+  border:8px solid #a52a36;
+  background:
+    repeating-conic-gradient(
+      #e7c27c 0deg 8deg,
+      #fff0cb 8deg 13deg,
+      #9e2436 13deg 18deg
+    );
+  box-shadow:0 5px 20px #46200b55;
+  z-index:2;
+  pointer-events:none;
+}
+
+.jaapi:before {
+  content:"✿";
+  position:absolute;
+  inset:18px;
+  border-radius:50%;
+  border:3px solid #8d2433;
+  display:grid;
+  place-items:center;
+  color:#8d2433;
+  font-size:35px;
+}
+
+.jaapi.left {
+  left:20px;
+  top:18%;
+}
+
+.jaapi.right {
+  right:20px;
+  top:18%;
+}
+
+/* DOORS */
+
+.door {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:1100;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,.035) 0 4px,
+      transparent 4px 17px
+    ),
+    linear-gradient(90deg,#421321,#842c38,#531626);
+  border:6px solid #c69b50;
+  overflow:hidden;
+  transition:transform 2.2s cubic-bezier(.7,0,.2,1);
+  pointer-events:none;
+}
+
+.left-door {
+  left:0;
+  transform-origin:left center;
+  border-right:3px solid #d9b36e;
+}
+
+.right-door {
+  right:0;
+  transform-origin:right center;
+  border-left:3px solid #d9b36e;
+}
+
+.door-inner {
+  position:absolute;
+  inset:20px;
+  border:2px solid #d6b36c;
+  outline:1px solid #d6b36c;
+  outline-offset:6px;
+}
+
+.door-inner:before {
+  content:"❀";
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  font-size:80px;
+  color:#f1d28d;
+}
+
+.door-inner:after {
+  content:"✦  ❖  ✦";
+  position:absolute;
+  bottom:15%;
+  left:0;
+  width:100%;
+  text-align:center;
+  color:#e8c47e;
+  font-size:25px;
+}
+
+.door-handle {
+  position:absolute;
+  top:50%;
+  width:17px;
+  height:17px;
+  background:#f6d68c;
+  border-radius:50%;
+  box-shadow:0 0 15px #ffe6a4;
+}
+
+.left-door .door-handle {right:22px}
+.right-door .door-handle {left:22px}
+
+/* DOOR OPENING */
+
+#welcome.opening .left-door {
+  transform:perspective(1200px) rotateY(-110deg);
+}
+
+#welcome.opening .right-door {
+  transform:perspective(1200px) rotateY(110deg);
+}
+
+#welcome.opening .welcome-center {
+  opacity:0;
+}
+
+#welcome.opening .developer {
+  opacity:0;
+  transition:opacity .5s;
+}
+
+#welcome.finished {
+  display:none;
+}
+
+/* INVITATION */
+
+#invitation {
+  display:none;
+  min-height:100vh;
+  padding:25px 12px 50px;
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at top,#fff8e9,#e7cba0);
+}
+
+#invitation.show {
+  display:block;
+  animation:reveal 1.6s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity:0;
+    transform:scale(.94);
+  }
+  to {
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* CARD */
+
+.card {
+  max-width:760px;
+  margin:20px auto;
+  background:#fff8e9;
+  border:4px double var(--red);
+  outline:2px solid var(--gold);
+  outline-offset:5px;
+  box-shadow:0 15px 55px #52200c38;
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  cursor:pointer;
+}
+
+.card-content {
+  padding:35px 23px;
+  position:relative;
+  z-index:2;
+}
+
+.card:before,
+.card:after {
+  content:"❀";
+  position:absolute;
+  color:#b78c4c;
+  font-size:45px;
+  opacity:.6;
+  z-index:3;
+  pointer-events:none;
+}
+
+.card:before {top:12px;left:12px}
+.card:after {bottom:12px;right:12px}
+
+.top-decoration {
+  font-size:45px;
+  color:var(--red);
+  margin:20px 0;
+}
+
+.assamese {
+  font-family:'Noto Serif Bengali',serif;
+  color:var(--red);
+}
+
+.heading-small {
+  font-size:13px;
+  letter-spacing:5px;
+  color:#87643c;
+}
+
+.card-title {
+  font-family:'Playfair Display',serif;
+  color:var(--red);
+  font-size:clamp(38px,9vw,62px);
+  font-weight:500;
+  margin:20px 0;
+  line-height:1.2;
+}
+
+.divider {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  margin:25px 0;
+}
+
+.divider:before,
+.divider:after {
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--gold);
+}
+
+.invitation-text {
+  font-size:21px;
+  line-height:1.7;
+  max-width:600px;
+  margin:auto;
+}
+
+.names {
+  margin:25px 0;
+}
+
+.names h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--red);
+  font-size:clamp(38px,8vw,55px);
+  font-weight:500;
+}
+
+.amp {
+  font-size:38px;
+  color:var(--gold);
+  margin:8px;
+}
+
+/* DORA KOINA ART */
+
+.art-section {
+  max-width:550px;
+  margin:25px auto;
+  padding:10px;
+  background:linear-gradient(145deg,#f8e6c6,#fff8e8);
+  border:2px solid #d1ac67;
+}
+
+.art-title {
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:var(--red);
+  margin:10px;
+}
+
+.couple-art {
+  display:block;
+  width:100%;
+  max-width:510px;
+  margin:auto;
+}
+
+/* DETAILS */
+
+.details {
+  background:#f5e8cf;
+  border:2px solid #d6b778;
+  padding:25px 15px;
+  margin:25px 0;
+}
+
+.details h3 {
+  color:var(--red);
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  font-weight:500;
+}
+
+.detail-row {
+  margin:20px 0;
+}
+
+.detail-row p {
+  font-size:20px;
+  margin-top:6px;
+}
+
+.section-title {
+  color:var(--red);
+  font-family:'Playfair Display',serif;
+  font-size:28px;
+  font-weight:500;
+  margin:20px 0;
+}
+
+.program {
+  text-align:left;
+  max-width:520px;
+  margin:auto;
+}
+
+.program-item {
+  display:flex;
+  align-items:flex-start;
+  gap:16px;
+  margin:22px 0;
+}
+
+.program-icon {
+  font-size:27px;
+}
+
+.program-item h4 {
+  color:var(--red);
+  font-size:23px;
+}
+
+.program-item p {
+  font-size:19px;
+  line-height:1.4;
+}
+
+.footer {
+  font-size:21px;
+  line-height:1.7;
+  margin-top:30px;
+}
+
+.footer .assamese {
+  font-size:20px;
+  margin-top:15px;
+}
+
+.developer-card {
+  margin-top:30px;
+  padding:15px;
+  background:#831f32;
+  color:#fff0d0;
+  border:2px solid var(--gold);
+  font-size:18px;
+  letter-spacing:2px;
+}
+
+.touch-hint {
+  font-size:13px;
+  letter-spacing:2px;
+  color:#8d643a;
+  margin-top:20px;
+}
+
+/* FLOWERS */
+
+.flower {
+  position:fixed;
+  top:-45px;
+  z-index:50;
+  pointer-events:none;
+  animation:fall linear forwards;
+}
+
+@keyframes fall {
+  0% {
+    transform:translateY(-30px) rotate(0deg);
+    opacity:0;
+  }
+  10% {opacity:1}
+  100% {
+    transform:translateY(110vh) rotate(650deg);
+    opacity:0;
+  }
+}
+
+.burst {
+  position:fixed;
+  z-index:60;
+  pointer-events:none;
+  animation:burst 1.6s ease-out forwards;
+  font-size:25px;
+}
+
+@keyframes burst {
+  0% {
+    transform:translate(0,0) scale(.3);
+    opacity:1;
+  }
+  100% {
+    transform:translate(var(--x),var(--y)) scale(1.6);
+    opacity:0;
+  }
+}
+
+@media(max-width:500px) {
+  .jaapi {
+    width:75px;
+    height:75px;
+  }
+
+  .jaapi.left {left:10px}
+  .jaapi.right {right:10px}
+
+  .card-content {
+    padding:28px 15px;
+  }
+
+  .invitation-text {
+    font-size:19px;
+  }
+
+  .details {
+    padding:20px 10px;
+  }
+
+  .developer {
+    font-size:14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" src="biya.mp3" loop preload="auto"></audio>
+
+<!-- FIRST PAGE -->
+
+<section id="welcome">
+
+  <div class="welcome-frame"></div>
+
+  <div class="jaapi left"></div>
+  <div class="jaapi right"></div>
+
+  <div class="welcome-center">
+
+    <div class="welcome-symbol">❧ ❀ ❧</div>
+
+    <p>|| শ্ৰী শ্ৰী গণেশায় নমঃ ||</p>
+
+    <button type="button" class="open-button" id="openBtn">
+      ❀ OPEN INVITATION ❀
+    </button>
+
+  </div>
+
+  <div class="developer">
+    Developed by <b>Mayur</b>
+  </div>
+
+  <div class="door left-door">
+    <div class="door-inner"></div>
+    <div class="door-handle"></div>
+  </div>
+
+  <div class="door right-door">
+    <div class="door-inner"></div>
+    <div class="door-handle"></div>
+  </div>
+
+</section>
+<!-- MAIN INVITATION -->
+
+<section id="invitation">
+
+  <div class="gamusa-border"></div>
+
+  <div class="card" id="weddingCard">
+
+    <div class="card-content">
+
+      <div class="top-decoration">❀ ❖ ❀</div>
+
+      <p class="assamese" style="font-size:25px;">
+        || শ্ৰী শ্ৰী গণেশায় নমঃ ||
+      </p>
+
+      <p class="heading-small" style="margin-top:20px;">
+        THE WEDDING INVITATION
+      </p>
+
+      <div class="divider">✦ ❀ ✦</div>
+
+      <p class="invitation-text">
+        With the blessings of our elders and
+        families, we joyfully invite you to be
+        a part of a beautiful new beginning
+        as two hearts unite in the sacred bond
+        of marriage.
+      </p>
+
+      <div class="names">
+
+        <p class="heading-small">THE BRIDE</p>
+        <h2>Bhayolina</h2>
+
+        <div class="amp">❀ & ❀</div>
+
+        <p class="heading-small">THE GROOM</p>
+        <h2>Juman</h2>
+
+      </div>
+
+      <p class="assamese" style="font-size:21px;">
+        শুভ বিবাহ
+      </p>
+
+      <p style="font-size:21px;margin-top:10px;">
+        A lifetime of love, respect and togetherness.
+      </p>
+
+      <div class="divider">❀ ❖ ❀</div>
+
+      <!-- 2D DORA KOINA ILLUSTRATION -->
+
+      <div class="art-section">
+
+        <div class="art-title">এযোৰা মৰমৰ যুগল</div>
+
+        <svg class="couple-art"
+          viewBox="0 0 520 510"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-label="2D illustration of Assamese bride and groom">
+
+          <defs>
+            <linearGradient id="backgroundArt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f9e5bf"/>
+              <stop offset="1" stop-color="#f4d8a9"/>
+            </linearGradient>
+
+            <linearGradient id="silk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fff0d0"/>
+              <stop offset="1" stop-color="#d8a969"/>
+            </linearGradient>
+
+            <linearGradient id="redSilk" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#bc3c43"/>
+              <stop offset="1" stop-color="#711728"/>
+            </linearGradient>
+          </defs>
+
+          <rect x="4" y="4" width="512" height="502"
+            rx="12" fill="url(#backgroundArt)"/>
+
+          <circle cx="260" cy="165" r="115"
+            fill="#fff4d9" opacity=".65"/>
+
+          <path d="M15 470 Q260 420 505 470"
+            fill="none" stroke="#a87a3f" stroke-width="2"/>
+
+          <!-- Flowers -->
+
+          <g fill="#a72c3b">
+            <circle cx="45" cy="70" r="6"/>
+            <circle cx="475" cy="80" r="6"/>
+            <circle cx="80" cy="140" r="5"/>
+            <circle cx="440" cy="130" r="5"/>
+          </g>
+
+          <g fill="#e3b75f">
+            <circle cx="45" cy="48" r="10"/>
+            <circle cx="475" cy="58" r="10"/>
+          </g>
+
+          <!-- Groom hair -->
+
+          <path d="M128 118 Q120 62 175 57 Q224 57 226 111 L211 145 L139 144 Z"
+            fill="#24201c"/>
+
+          <!-- Groom face -->
+
+          <ellipse cx="177" cy="122" rx="42" ry="53"
+            fill="#bd815a"/>
+
+          <path d="M136 105 Q140 63 179 65 Q214 64 219 105 Q195 85 174 92 Q155 105 136 105"
+            fill="#25201e"/>
+
+          <path d="M157 119 Q166 114 173 120 M185 120 Q193 115 200 120"
+            stroke="#30201b" stroke-width="3" fill="none"/>
+
+          <circle cx="166" cy="122" r="2.5" fill="#251c17"/>
+          <circle cx="194" cy="122" r="2.5" fill="#251c17"/>
+
+          <path d="M179 124 L175 140 L183 140"
+            stroke="#855034" stroke-width="2" fill="none"/>
+
+          <path d="M166 151 Q180 160 194 150"
+            stroke="#6e2925" stroke-width="3" fill="none"/>
+
+          <!-- Groom upper clothing -->
+
+          <path d="M139 173 L108 198 L90 386 Q155 409 223 386 L212 199 L200 174 Z"
+            fill="url(#silk)" stroke="#a77a44" stroke-width="2"/>
+
+          <path d="M142 173 L170 188 L185 173 L207 200 L178 232 L147 205 Z"
+            fill="#fff9e9" stroke="#b48b4d" stroke-width="2"/>
+
+          <!-- Gamusa -->
+
+          <path d="M136 178 L119 187 L137 304 L158 295 L150 205 Z"
+            fill="#b52b3d"/>
+
+          <path d="M119 187 L136 190 L141 207 L126 211 Z"
+            fill="#fff0d1"/>
+
+          <path d="M137 220 L152 220 M136 237 L154 237"
+            stroke="#f7dfb5" stroke-width="4"/>
+
+          <!-- Dhoti -->
+
+          <path d="M91 380 L214 380 L225 466 L169 466 L155 407 L141 466 L83 466 Z"
+            fill="#fff4d9" stroke="#a77a44" stroke-width="2"/>
+
+          <path d="M145 385 L170 464"
+            stroke="#d2a15b" stroke-width="3" fill="none"/>
+
+          <!-- Bride hair -->
+
+          <path d="M279 120 Q280 61 333 65 Q384 67 382 132 L368 194 L286 190 Z"
+            fill="#24201d"/>
+
+          <!-- Bride face -->
+
+          <ellipse cx="332" cy="126" rx="41" ry="51"
+            fill="#c98e68"/>
+
+          <path d="M292 112 Q299 67 337 70 Q374 67 376 113 Q357 92 335 95 Q309 101 292 112"
+            fill="#28201d"/>
+
+          <circle cx="371" cy="87" r="23" fill="#29201d"/>
+
+          <!-- Hair flowers -->
+
+          <g fill="#fff2d8">
+            <circle cx="367" cy="72" r="6"/>
+            <circle cx="379" cy="80" r="6"/>
+            <circle cx="370" cy="92" r="6"/>
+            <circle cx="358" cy="82" r="5"/>
+          </g>
+
+          <!-- Bride eyes and smile -->
+
+          <path d="M309 123 Q316 117 323 123 M340 123 Q348 117 355 123"
+            stroke="#39251c" stroke-width="2.5" fill="none"/>
+
+          <circle cx="316" cy="125" r="2.5" fill="#241b17"/>
+          <circle cx="347" cy="125" r="2.5" fill="#241b17"/>
+
+          <path d="M332 127 L329 142 L335 143"
+            stroke="#895338" stroke-width="2" fill="none"/>
+
+          <path d="M320 153 Q333 163 347 152"
+            stroke="#862c35" stroke-width="3" fill="none"/>
+
+          <!-- Jewellery -->
+
+          <path d="M310 79 Q333 62 356 80"
+            stroke="#d6a544" stroke-width="5" fill="none"/>
+
+          <circle cx="333" cy="81" r="5" fill="#9e2537"/>
+
+          <path d="M291 129 L285 150"
+            stroke="#d5a54f" stroke-width="4"/>
+
+          <circle cx="286" cy="154" r="6" fill="#c49a45"/>
+
+          <!-- Bride red blouse -->
+
+          <path d="M297 176 L270 192 L251 370 Q331 395 414 369 L390 192 L360 175 Z"
+            fill="url(#redSilk)" stroke="#8e1d2d" stroke-width="2"/>
+
+          <!-- Mekhela Sador -->
+
+          <path d="M298 175 Q320 195 345 178 L389 197 L410 371 L326 384 L283 221 Z"
+            fill="#f0d6a5" stroke="#aa8048" stroke-width="2"/>
+
+          <path d="M291 188 L329 225 L376 178 L389 200 L340 252 L305 222 Z"
+            fill="#fff0d1" stroke="#b58b4c" stroke-width="2"/>
+
+          <!-- Traditional red borders -->
+
+          <path d="M280 220 L326 384 L349 380 L306 216 Z"
+            fill="#ad2a3b"/>
+
+          <path d="M330 250 L410 371"
+            stroke="#a92b3b" stroke-width="10" fill="none"/>
+
+          <path d="M334 257 L406 369"
+            stroke="#d8ad60" stroke-width="3" fill="none"/>
+
+          <!-- Traditional motifs -->
+
+          <g fill="#b32a3b">
+            <path d="M307 270 l8 -9 l8 9 l-8 9 Z"/>
+            <path d="M318 305 l8 -9 l8 9 l-8 9 Z"/>
+            <path d="M330 340 l8 -9 l8 9 l-8 9 Z"/>
+            <path d="M366 286 l8 -9 l8 9 l-8 9 Z"/>
+            <path d="M384 320 l8 -9 l8 9 l-8 9 Z"/>
+          </g>
+
+          <!-- Necklace -->
+
+          <path d="M310 175 Q332 221 354 175"
+            stroke="#d5a34c" stroke-width="4" fill="none"/>
+
+          <circle cx="332" cy="204" r="7" fill="#d6aa52"/>
+
+          <!-- Hands -->
+
+          <path d="M289 227 Q273 258 305 278 Q317 279 316 265 L305 230 Z"
+            fill="#c98e68"/>
+
+          <path d="M370 227 Q390 248 368 278 Q357 280 353 267 L365 231 Z"
+            fill="#c98e68"/>
+
+          <path d="M297 251 L307 254 M366 251 L376 254"
+            stroke="#d8a64c" stroke-width="5"/>
+
+          <!-- Mekhela lower part -->
+
+          <path d="M283 366 Q333 349 412 366 L433 468 L268 468 Z"
+            fill="#e8d0a2" stroke="#b88d51" stroke-width="2"/>
+
+          <path d="M283 385 Q350 370 420 386"
+            stroke="#ad293c" stroke-width="10" fill="none"/>
+
+          <path d="M272 453 L430 453"
+            stroke="#ad293c" stroke-width="8"/>
+
+          <path d="M284 433 L418 433"
+            stroke="#d1a35c" stroke-width="3"/>
+
+          <g fill="#a42b3a">
+            <circle cx="310" cy="408" r="5"/>
+            <circle cx="347" cy="416" r="5"/>
+            <circle cx="385" cy="405" r="5"/>
+          </g>
+
+          <!-- Feet -->
+
+          <path d="M110 464 Q135 454 148 471 L148 481 L102 481 Z"
+            fill="#70412e"/>
+
+          <path d="M174 464 Q194 454 208 471 L210 481 L165 481 Z"
+            fill="#70412e"/>
+
+          <path d="M280 467 Q300 455 313 473 L314 482 L272 482 Z"
+            fill="#70412e"/>
+
+          <path d="M374 467 Q394 456 407 473 L408 482 L365 482 Z"
+            fill="#70412e"/>
+
+          <text x="260" y="497" text-anchor="middle"
+            fill="#8b1e32" font-size="13">
+            ❀ শুভ বিবাহ ❀
+          </text>
+
+        </svg>
+
+        <p style="font-size:17px;color:#79532f;margin:8px;">
+          Traditional Assamese Dora and Koina
+        </p>
+
+      </div>
+
+      <div class="divider">❀ ❖ ❀</div>
+
+      <!-- WEDDING DETAILS -->
+
+      <div class="details">
+
+        <p class="heading-small">SAVE THE DATE</p>
+
+        <div class="detail-row">
+          <h3>Wedding Ceremony</h3>
+          <p>Date: To Be Announced</p>
+          <p>Time: To Be Announced</p>
+        </div>
+
+        <div class="divider">✦</div>
+
+        <div class="detail-row">
+          <h3>Venue</h3>
+          <p>Wedding Venue</p>
+          <p>Assam, India</p>
+        </div>
+
+      </div>
+
+      <!-- ASSAMESE CEREMONIES -->
+
+      <h3 class="section-title">
+        Wedding Celebrations
+      </h3>
+
+      <p class="assamese" style="font-size:19px;">
+        বিয়াৰ শুভ অনুষ্ঠানসমূহ
+      </p>
+
+      <div class="program">
+
+        <div class="program-item">
+          <div class="program-icon">🪔</div>
+          <div>
+            <h4>Juran Diya</h4>
+            <p>Blessings and the beginning of the celebrations.</p>
+          </div>
+        </div>
+
+        <div class="program-item">
+          <div class="program-icon">💛</div>
+          <div>
+            <h4>Halodhi</h4>
+            <p>Traditional turmeric ceremony of love and purity.</p>
+          </div>
+        </div>
+
+        <div class="program-item">
+          <div class="program-icon">❀</div>
+          <div>
+            <h4>Biya Naam</h4>
+            <p>Melodious wedding songs and joyful moments.</p>
+          </div>
+        </div>
+
+        <div class="program-item">
+          <div class="program-icon">💍</div>
+          <div>
+            <h4>Biya</h4>
+            <p>The sacred wedding ceremony and union of two souls.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        <p>
+          Your presence and blessings will make
+          our celebration truly special.
+        </p>
+
+        <p class="assamese">
+          আপোনালোকৰ উপস্থিতি আৰু আশীৰ্বাদে
+          আমাৰ উৎসৱক সঁচাকৈয়ে বিশেষ কৰি তুলিব।
+        </p>
+      </div>
+
+      <div class="developer-card">
+        Developed by Mayur
+      </div>
+
+      <p class="touch-hint">
+        TAP ANYWHERE FOR FLOWERS ❀
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="gamusa-border"></div>
+
+</section>
+
+<script>
+const openBtn = document.getElementById('openBtn');
+const welcome = document.getElementById('welcome');
+const invitation = document.getElementById('invitation');
+const music = document.getElementById('music');
+const card = document.getElementById('weddingCard');
+
+openBtn.addEventListener('click', () => {
+  welcome.classList.add('opening');
+  music.play().catch(()=>{});
+
+  setTimeout(() => {
+    welcome.classList.add('finished');
+    invitation.classList.add('show');
+    createBurst(8, window.innerWidth/2, window.innerHeight/2);
+  }, 2300);
+});
+
+card.addEventListener('click', (e) => {
+  createBurst(10, e.clientX, e.clientY);
+  dropFlowers();
+});
+
+function createBurst(count, x, y) {
+  const emojis = ['❀','✦','🌸','🌼','🌺','💛'];
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.className = 'burst';
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = x+'px';
+    s.style.top = y+'px';
+    const angle = Math.random()*Math.PI*2;
+    const dist = 70+Math.random()*120;
+    s.style.setProperty('--x', Math.cos(angle)*dist+'px');
+    s.style.setProperty('--y', Math.sin(angle)*dist+'px');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1700);
+  }
+}
+
+function dropFlowers(){
+  const flowers = ['🌸','🌼','🌺','❀','💮'];
+  for(let i=0;i<14;i++){
+    const f = document.createElement('div');
+    f.className='flower';
+    f.textContent = flowers[Math.floor(Math.random()*flowers.length)];
+    f.style.left = Math.random()*100+'vw';
+    f.style.fontSize = (18+Math.random()*18)+'px';
+    f.style.animationDuration = (2.5+Math.random()*2.5)+'s';
+    f.style.animationDelay = (Math.random()*0.8)+'s';
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),5500);
+  }
+}
+
+setInterval(()=>{
+  if(invitation.classList.contains('show')){
+    dropFlowers();
+  }
+}, 7000);
+</script>
+
+</body>
+</html>
